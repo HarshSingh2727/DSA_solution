@@ -1,44 +1,64 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
 class Solution {
     public void reorderList(ListNode head) {
 
-        if(head == null || head.next == null){
-            return;
+        if(head == null && head.next == null ){
+            return  ;
+        }
+        Stack<ListNode> st = new Stack<>() ;
+       
+        ListNode temp = head ;
+
+        ListNode slow = head ;
+        ListNode fast = head ;
+       
+
+        while(fast.next != null  && fast.next.next != null){
+            slow = slow.next ;
+            fast = fast.next.next ;
+           
+
         }
 
-        // Find middle
-        ListNode slow = head;
-        ListNode fast = head;
+       ListNode middle = slow ;
+       slow = slow.next ;
 
-        while(fast.next != null && fast.next.next != null){
-            slow = slow.next;
-            fast = fast.next.next;
-        }
+       while(slow != null ){
+            st.push(slow) ;
+            slow = slow.next ;
+       }
 
-        // Reverse second half
-        ListNode curr = slow.next;
-        slow.next = null;
-        ListNode prev = null;
+       ListNode second = head ;
+       ListNode prev = null ;
 
-        while(curr != null){
-            ListNode next = curr.next;
-            curr.next = prev;
-            prev = curr;
-            curr = next;
-        }
 
-        // Merge both halves
-        ListNode first = head;
-        ListNode second = prev;
+    while(!st.isEmpty()  ){
+         second =  temp.next ;
 
-        while(second != null){
-            ListNode temp1 = first.next;
-            ListNode temp2 = second.next;
+         
+        temp.next = st.pop() ;
+        temp = temp.next ;
+        temp.next = second ;
+        temp = second ;
+         
+        
+    }
+    temp.next = null ;
 
-            first.next = second;
-            second.next = temp1;
+   
+   
 
-            first = temp1;
-            second = temp2;
-        }
+    
+        
+        
     }
 }
